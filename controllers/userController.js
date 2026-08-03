@@ -22,13 +22,16 @@ const cookieOption = {
 export const signup = async (req, res) => {
     try {
 
-        const { name, age, email, password } = req.body;
+        const result = signupSchema.safeParse(req.body)
 
-        if (!name || !email || !password) {
+        if (!result.success) {
             return res.status(400).json({
-                message: "Email, password or name some field are missing"
+                message: result.error.issues[0].message
             })
         }
+
+        const { name, age, email, password } = result.data;
+
 
         const user = await User.findOne({ email })
 
@@ -73,7 +76,15 @@ export const signup = async (req, res) => {
 export const login = async (req, res) => {
     try {
 
-        const { email, password } = req.body;
+        const result = loginSchema.safeParse(req.body)
+
+        if (!result.success) {
+            return res.status(400).json({
+                message: result.error.issues[0].message
+            })
+        }
+
+        const { email, password } = result.data;
 
         if (!email || !password) {
             return res.status(400).json({
