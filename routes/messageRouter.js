@@ -1,7 +1,14 @@
 import express from "express"
+import authUserMiddleware from "../middlewares/authUserMiddleware.js"
+import { getMessage, sendMessage } from "../controllers/messageController.js";
 
-const messageRouter = express.Router()
+const messageRouter = express.Router();
 
+messageRouter.use(authUserMiddleware);
 
+// getMessage, sendMessage
+
+messageRouter.get("/:chatId", getMessage)
+messageRouter.post("/:chatId", sendMessage)
 
 export default messageRouter;
